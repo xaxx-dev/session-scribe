@@ -17,6 +17,7 @@ from pathlib import Path
 from faster_whisper import WhisperModel
 
 MODELS_DIR = Path(__file__).parent / "models"
+SESSIONS_DIR = Path(__file__).parent / "sessions"
 
 # Exact Hugging Face commits we've checked. Downloads are pinned to these so the
 # files can't change underneath us. Verified "small": model.bin SHA-256
@@ -49,21 +50,21 @@ def main() -> int:
         print(f"File not found: {args.audio}", file=sys.stderr)
         return 1
 
-    name = args.name or args.audio.stem
-    out_dir = Path(__file__).parent / "sessions" / name
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     local_model = MODELS_DIR / args.model
     if not (local_model / "model.bin").exists():
         print(
             f"Model '{args.model}' isn't in {MODELS_DIR}. Download it first, e.g.:\n"
-            f"  .venv\\Scripts\\python -c \"from faster_whisper import download_model; "
+            f'  .venv\\Scripts\\python -c "from faster_whisper import download_model; '
             f"download_model('{args.model}', output_dir='models/{args.model}', "
             f"revision='{PINNED_REVISIONS.get(args.model, '<commit to pin>')}')\"\n"
             "Then check its SHA-256 before using it.",
             file=sys.stderr,
         )
         return 1
+
+    name = args.name or args.audio.stem
+    out_dir = SESSIONS_DIR / name
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"Loading '{args.model}' model from {local_model} ...")
     # Load only from the verified local folder: never download at run time.
@@ -91,7 +92,11 @@ def main() -> int:
             elapsed = time.time() - start
             done = seg.end / total if total else 0
             eta = (elapsed / done - elapsed) if done > 0 else 0
-            print(f"\r  {done:6.1%}  elapsed {fmt_time(elapsed)}  remaining ~{fmt_time(eta)}", end="", flush=True)
+            print(
+                f"\r  {done:6.1%}  elapsed {fmt_time(elapsed)}  remaining ~{fmt_time(eta)}",
+                end="",
+                flush=True,
+            )
 
     elapsed = time.time() - start
     with open(out_dir / "transcript.json", "w", encoding="utf-8") as f:

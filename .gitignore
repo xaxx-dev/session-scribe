@@ -1,6 +1,11 @@
 # Python
 .venv/
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Claude Code personal settings (never commit)
+.claude/settings.local.json
 
 # Downloaded model weights (large; re-download pinned + verify, see README)
 models/

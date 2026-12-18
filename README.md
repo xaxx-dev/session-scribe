@@ -53,6 +53,18 @@ so a 3-hour session is roughly 1.5 hours. Real table audio with crosstalk may be
 For a long session, start it before bed. The progress line shows an estimated time remaining,
 and you can open `transcript.txt` while it runs to see it filling in.
 
+## Development
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\ruff check .
+.venv\Scripts\ruff format --check .
+.venv\Scripts\python -m pytest
+```
+
+CI runs the same checks on every pull request. Tests never need the model, real audio or the network.
+Work on a `feat/...` or `fix/...` branch and open a PR. See `CLAUDE.md` for the project rules.
+
 ## Recording tips
 
 - **In person:** a phone in the middle of the table works. Put it on something soft to cut table thumps.

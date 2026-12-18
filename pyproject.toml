@@ -1,0 +1,16 @@
+[project]
+name = "session-scribe"
+version = "0.1.0"
+description = "A GM's memory for tabletop sessions: local transcription, then recaps."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: errors and pyflakes, I: import order, B: likely bugs, UP: modern syntax
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
