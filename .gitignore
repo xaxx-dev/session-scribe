@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+
+# Downloaded model weights (large; re-download pinned + verify, see README)
+models/
+
+# Private table data: never commit recordings or transcripts
+recordings/
+sessions/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.mkv
+*.mp4
+
+# Secrets
+.env
