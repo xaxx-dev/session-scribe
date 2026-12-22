@@ -72,7 +72,39 @@ Work on a `feat/...` or `fix/...` branch and open a PR. See `CLAUDE.md` for the 
 
 ## Roadmap
 
+The order is a best guess. Revisit it after trying each step on real sessions.
+
+### Core
+
 1. ~~Local transcription~~
-2. Recap: summary, NPCs, loot, open threads (sends **text only** to a model API)
-3. Save sessions and search across a whole campaign ("what did Marisol tell us about the key?")
-4. Daggerheart-aware extraction (Hope/Fear moments, countdowns)
+2. **Recap:** summary, NPCs, loot, open threads, saved as Markdown. Opt-in: sends **text only** to a model API,
+   and shows exactly what will be sent before sending it. Stopping at the transcript is always fine.
+
+### Next
+
+3. **Cut private chatter before the recap.** Suggest cuts and let the GM accept or reject each one.
+   - Suggestions come from spoken markers ("off the record" ... "back in game") and possible personal details
+     (phone numbers, addresses, health, work).
+   - Never cut automatically: in-character and real-life talk can look the same.
+   - Save a separate cleaned copy. The original transcript stays untouched.
+4. **Names list:** one list per campaign of correct names and known misspellings, used to suggest fixes
+   ("Kaylith" → "Kaelith?").
+   - Build it up from names the GM confirms after each session, so it doesn't depend on tidy notes.
+   - Optionally suggest names from a chosen notes folder. Expect messy notes: no required layout.
+   - Try giving Whisper a few key names as hints. Space for hints is small, so not the whole list.
+5. **Campaign search** across saved sessions ("what did Marisol tell us about the key?")
+
+### Later, optional
+
+6. **Name swap:** replace player, character and place names with consistent stand-ins before the recap, then
+   restore them locally. Uses the names list. Hides only the listed names, so don't call it "anonymous".
+7. **Obsidian:** save recaps to a chosen vault folder and link names to existing notes. Only create new files,
+   never edit the GM's notes. Leave transcripts out by default, because a synced vault leaves the machine.
+8. **Daggerheart-aware extraction** (Hope/Fear moments, countdowns)
+
+### Not planned for now
+
+- **Live transcription:** about 2x real time on clean audio leaves little headroom for crosstalk, and the recap
+  happens after the session anyway. Reconsider if there is a real use for text during play.
+- **Splitting audio into chunks:** Whisper already works in short windows, and bad cuts can chop words.
+  Reconsider for resuming an interrupted run. Splitting the *transcript* may be needed for small local recap models.
